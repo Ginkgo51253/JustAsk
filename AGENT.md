@@ -38,10 +38,12 @@ src/
   mcp/         index.ts MCP 工具定义（zod schema）
   cli/         index.ts 命令分发（parseArgs，输出统一 JSON）
   web/         api.ts 前端请求封装 / App.tsx 顶层状态 / components/*
-data/workspaces/<workspaceId>/<groupId>/<questionId>.json   归档数据（产品数据，可入库）
+data/workspaces/<workspaceId>/<groupId>/<questionId>.json   归档数据（运行时产物，已 gitignore）
 config/settings.json, config/theme.json                     运行时被 UI 改写（已 gitignore）
 dist/                                                        构建产物（已 gitignore）
 ```
+
+`data/` 不入库：它是 `getDataDir()` 的默认位置，装着用户真实提问归档；示例数据由 `seedIfEmpty()` 在空库时自动重建，因此仓库里不需要任何 `data/` 文件。
 
 ## 4. 必须遵守的架构约定
 
@@ -86,7 +88,7 @@ npm run build
 
 - 不要引入数据库、ORM 或前端状态管理库；项目刻意保持「JSON + React state + SSE」的极简结构。
 - 不要动 `data/` 下已有归档文件的格式或文件名（除了本次功能显式要求）。
-- 不要把 `node_modules`、`dist`、`.negative`、`config/settings.json`、`config/theme.json` 加回版本控制。
+- 不要把 `node_modules`、`dist`、`data`、`.negative`、`config/settings.json`、`config/theme.json` 加回版本控制。
 - `.negative/` 是本机 AI 工具的会话/记忆目录，与产品无关。
 - 服务只监听 `127.0.0.1`（`app.listen(port, '127.0.0.1')`），不要改成 `0.0.0.0`。
 - `/api/reveal` 有白名单校验（只允许项目内路径），改动时不要放宽。

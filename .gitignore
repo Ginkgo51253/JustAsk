@@ -24,6 +24,10 @@ pnpm-debug.log*
 config/settings.json
 config/theme.json
 
+# ---- 提问归档数据（应用运行时读写，不是源码）----
+# getDataDir() 默认指向 data/workspaces，示例数据由 seed.ts 在空库时自动重建
+data/
+
 # ---- AI 宿主工具会话 / 记忆数据 ----
 .negative/
 
