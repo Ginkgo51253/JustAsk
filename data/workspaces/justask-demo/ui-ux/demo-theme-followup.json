@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-theme-followup",
+  "workspaceId": "justask-demo",
+  "groupId": "ui-ux",
+  "title": "默认主题配色与设置面板风格",
+  "summary": "演示已作答归档后，AI 在同一问题下继续追问的效果。",
+  "tags": [
+    "theme",
+    "gruvbox"
+  ],
+  "status": "answered",
+  "createdAt": "2026-12-12T05:27:36.996Z",
+  "updatedAt": "2026-12-12T06:12:04.821Z",
+  "rounds": [
+    {
+      "roundId": "r1",
+      "index": 1,
+      "title": "第 1 轮：确认主视觉",
+      "context": "需要确定默认主题色板和设置弹窗布局。",
+      "askedBy": "ai",
+      "askerName": "Antigravity",
+      "createdAt": "2026-12-12T05:27:36.996Z",
+      "items": [
+        {
+          "id": "theme_preset",
+          "type": "single",
+          "prompt": "默认颜色风格使用哪一套？",
+          "required": true,
+          "options": [
+            {
+              "id": "gruvbox-dark",
+              "label": "Gruvbox Dark",
+              "recommended": true
+            },
+            {
+              "id": "gruvbox-light",
+              "label": "Gruvbox Light"
+            },
+            {
+              "id": "everforest-dark",
+              "label": "Everforest Dark"
+            }
+          ],
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "modal_style",
+          "type": "boolean",
+          "prompt": "设置面板采用参考项目 Negative 的“独立浮窗 + 左 Tab 右页面”风格？",
+          "required": true,
+          "allowComment": true,
+          "multiline": false,
+          "trueLabel": "是，采用浮窗",
+          "falseLabel": "否，内联页面"
+        }
+      ],
+      "answer": {
+        "answers": [
+          {
+            "itemId": "theme_preset",
+            "value": "gruvbox-dark",
+            "comment": "护眼、对比度舒适"
+          },
+          {
+            "itemId": "modal_style",
+            "value": true
+          }
+        ],
+        "overallNote": "主题配置最好独立为 JSON 文件，方便后续自定义微调。",
+        "answeredAt": "2026-12-12T05:27:36.999Z",
+        "answeredBy": "human",
+        "actorName": "User"
+      }
+    },
+    {
+      "roundId": "r2",
+      "index": 2,
+      "title": "第 2 轮：主题 JSON 字段追问",
+      "context": "收到你的反馈！我已经把主题独立到了 config/theme.json，这里再确认一个细节：",
+      "askedBy": "ai",
+      "askerName": "Antigravity",
+      "createdAt": "2026-12-12T05:27:37.005Z",
+      "items": [
+        {
+          "id": "allow_live_json_edit",
+          "type": "boolean",
+          "prompt": "是否需要在设置面板中提供直接编辑并保存 theme.json 的代码框？",
+          "required": true,
+          "allowComment": true,
+          "multiline": false,
+          "trueLabel": "需要",
+          "falseLabel": "暂不需要"
+        }
+      ],
+      "answer": {
+        "answers": [
+          {
+            "itemId": "allow_live_json_edit",
+            "value": true
+          }
+        ],
+        "answeredAt": "2026-12-12T06:12:04.821Z",
+        "answeredBy": "human",
+        "actorName": "银杏"
+      }
+    }
+  ]
+}

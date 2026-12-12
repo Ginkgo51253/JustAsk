@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "ui-ux",
+  "workspaceId": "justask-demo",
+  "title": "界面与交互规范",
+  "description": "确认配色、组件与用户操作流程",
+  "order": 1,
+  "createdAt": "2026-12-12T05:27:36.994Z",
+  "updatedAt": "2026-12-12T05:27:36.994Z"
+}

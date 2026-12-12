@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "id": "20261212-15-文本-16-调色板-18-图层-待确认项",
+  "workspaceId": "bseprite",
+  "groupId": "核心系统",
+  "title": "15-文本 / 16-调色板 / 18-图层 待确认项",
+  "summary": "一次性确认 15-文本、16-调色板、18-图层系统 三份文档的待确认项。",
+  "tags": [
+    "text-tool",
+    "palette",
+    "layers"
+  ],
+  "status": "answered",
+  "createdAt": "2026-12-12T06:09:36.102Z",
+  "updatedAt": "2026-12-12T07:26:50.436Z",
+  "rounds": [
+    {
+      "roundId": "r1",
+      "index": 1,
+      "title": "第 1 轮：文本 / 调色板 / 图层",
+      "context": "本批集中确认 15-工具9-文本工具、16-调色板、18-图层系统 三份文档的待确认项。注：多个已确认工具文档已假定同时支持 RGB + 索引色模式，这里做最终确认。",
+      "askedBy": "ai",
+      "askerName": "Antigravity",
+      "createdAt": "2026-12-12T06:09:36.102Z",
+      "items": [
+        {
+          "id": "d15_font_type",
+          "type": "single",
+          "prompt": "【15-文本工具】字体来源怎么定？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "只做内置位图/像素字体"
+            },
+            {
+              "id": "opt2",
+              "label": "支持系统 TTF 字体（默认关闭抗锯齿）+ 内置像素字体",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "首版只用系统 TTF 字体（可关抗锯齿）"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d15_reeditable",
+          "type": "boolean",
+          "prompt": "【15-文本工具】文字落下确认后，是否允许再次编辑文字/字体？",
+          "required": true,
+          "allowComment": true,
+          "multiline": false,
+          "trueLabel": "保留可编辑文字层",
+          "falseLabel": "确认后直接压平为像素，不可再改"
+        },
+        {
+          "id": "d15_outline_and_entry",
+          "type": "multi",
+          "prompt": "【15-文本工具】以下附加选项哪些纳入首版？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "首版包含 1px 描边选项",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "菜单栏提供「插入文字」入口"
+            },
+            {
+              "id": "opt3",
+              "label": "索引色模式下自动映射到最近调色板色号",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d15_builtin_fonts",
+          "type": "text",
+          "prompt": "【15-文本工具】如果需要内置像素字体，请简单说明字体风格或字号范围偏好（可留空按默认）。",
+          "required": false,
+          "allowOther": true,
+          "allowComment": true,
+          "placeholder": "例如：自带 1 款 8px/12px 像素中文字体 + 1 款英文字体，字号 1x~8x 整数倍",
+          "multiline": true
+        },
+        {
+          "id": "d16_dual_color_mode",
+          "type": "single",
+          "prompt": "【16-调色板】色彩模式确认：",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "同时支持 RGB 与索引色双模式（与 7/8/9/12/14 文档口径一致）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "首版只做 RGB，调色板仅作常用色快捷板"
+            }
+          ],
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d16_shared_palette",
+          "type": "single",
+          "prompt": "【16-调色板】调色板是整图共享，还是每帧各一份？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "整图共享一份调色板",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "每帧独立一份调色板"
+            }
+          ],
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d16_formats",
+          "type": "multi",
+          "prompt": "【16-调色板】首版需要支持哪些导入/导出格式？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": ".gpl (GIMP / Aseprite 通用)",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": ".hex (纯文本色值列表)",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": ".pal / .act"
+            },
+            {
+              "id": "opt4",
+              "label": "从图片（PNG）提取调色板",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d16_extras",
+          "type": "multi",
+          "prompt": "【16-调色板】以下附加功能哪些首版需要？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "内置常用色板（PICO-8 / GameBoy / DB16 等）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "支持固定/置顶色板排序"
+            },
+            {
+              "id": "opt3",
+              "label": "支持色板条目命名与备注"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d18_groups_and_bg",
+          "type": "multi",
+          "prompt": "【18-图层系统】以下结构特性哪些首版就需要？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "首版支持图层组（可折叠、可整体调不透明度/显隐）"
+            },
+            {
+              "id": "opt2",
+              "label": "首版保留 Aseprite 的「背景层」概念（默认不透明、垫底锁定）"
+            },
+            {
+              "id": "opt3",
+              "label": "首版提供图层缩略图预览",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d18_blend_modes",
+          "type": "multi",
+          "prompt": "【18-图层系统】首版需要支持哪些混合模式？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "正常 (Normal)",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "正片叠底 (Multiply)",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "叠加 (Overlay)",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "滤色 (Screen)"
+            },
+            {
+              "id": "opt5",
+              "label": "变暗 / 变亮 (Darken / Lighten)"
+            },
+            {
+              "id": "opt6",
+              "label": "线性减淡 / 发光 (Add)"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "d18_frames_and_limit",
+          "type": "single",
+          "prompt": "【18-图层系统】图层与动画帧的关系？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "首版只做单帧图层列表，时间轴/动画后续另立",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "一开始就预留图层×帧的数据结构（但首版隐藏时间轴 UI）"
+            },
+            {
+              "id": "opt3",
+              "label": "首版就做图层+帧时间轴表"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        }
+      ],
+      "answer": {
+        "answers": [
+          {
+            "itemId": "d15_font_type",
+            "value": "opt3",
+            "comment": "我建议就读系统TTF字体，如字体中找不到合适文本则按系统字体进行降级。"
+          },
+          {
+            "itemId": "d15_reeditable",
+            "value": true,
+            "comment": "文字编辑位置和显示位置需要准确，允许文字图层进行栅格化。"
+          },
+          {
+            "itemId": "d15_outline_and_entry",
+            "value": [
+              "opt3",
+              "opt1"
+            ]
+          },
+          {
+            "itemId": "d15_builtin_fonts",
+            "value": null,
+            "comment": "不需要内置像素字体，字体默认走系统TTF，按最常见通用的字体作为默认字体"
+          },
+          {
+            "itemId": "d16_dual_color_mode",
+            "value": null,
+            "comment": "允许用户切换调色板的色彩模式，也允许用户导入调色盘。\n我构想中，调色板是个单独的浮窗，包含多块内容：\n1，圆形调色盘，供用户快速选择颜色。支持RGB调色盘和法线调色盘。调色盘下方有快捷颜色区，为目标色+可切换的其他颜色组（近似色、邻近色、互补色、对比色）\n2，中间是按格子排列的颜色，包括用户真实使用的颜色，以及索引模式的索引色。\n3，下方是当前前景色、后景色。（设置前景色是鼠标左键点击指定颜色、调色盘、设置后景色是鼠标右键点击指定颜色、调色盘）\n4，需要支持“（r,g,b,a）”参数的显示、修改，也需要支持“#xxxxxx，a”参数的显示、修改"
+          },
+          {
+            "itemId": "d16_shared_palette",
+            "value": "opt1"
+          },
+          {
+            "itemId": "d16_formats",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt4"
+            ]
+          },
+          {
+            "itemId": "d16_extras",
+            "value": [
+              "opt1",
+              "opt3"
+            ],
+            "otherText": "支持用户自行创建色板",
+            "comment": "你可也参考下Aseprite的相关方案，他们做得还比较成熟。"
+          },
+          {
+            "itemId": "d18_groups_and_bg",
+            "value": [
+              "opt1",
+              "opt3"
+            ],
+            "comment": "图层缩略图最好是整图+缩图算法来实现，Aseprite 的像素化视图表现不是很理想。但需要注意，这块性能可能比较敏感。\n有关图层系统，我们可能需要讨论Aseprite的背景层与图层的概念是否存在冲突"
+          },
+          {
+            "itemId": "d18_blend_modes",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt3",
+              "opt4",
+              "opt5",
+              "opt6"
+            ],
+            "comment": "PS有几种混合模式就需要几种模式。"
+          },
+          {
+            "itemId": "d18_frames_and_limit",
+            "value": null,
+            "comment": "当前项目暂时不打算做时间轴、连续动画。"
+          }
+        ],
+        "answeredAt": "2026-12-12T07:26:50.436Z",
+        "answeredBy": "human",
+        "actorName": "银杏"
+      }
+    }
+  ]
+}

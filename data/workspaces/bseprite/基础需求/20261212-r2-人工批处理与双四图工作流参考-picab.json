@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "20261212-r2-人工批处理与双四图工作流参考-picab",
+  "workspaceId": "bseprite",
+  "groupId": "基础需求",
+  "title": "R2-人工批处理与双/四图工作流（参考 PicAB）",
+  "summary": "确定双/四图配对规则、人工批处理队列闭环、同步编辑与 PicAB 算法/导出范围。",
+  "tags": [
+    "round-2",
+    "batch",
+    "picab"
+  ],
+  "status": "answered",
+  "createdAt": "2026-12-12T07:57:18.631Z",
+  "updatedAt": "2026-12-12T08:15:26.008Z",
+  "rounds": [
+    {
+      "roundId": "r1",
+      "index": 1,
+      "title": "第 2 轮：人工批处理与 PicAB 对齐",
+      "context": "已查阅 G:\\_AI\\Bseprite\\参考\\PicAB\\README.md 与 AGENTS.md。本批把人工批处理模式、双图配对规则、四图合成/导出流程彻底定清楚。",
+      "askedBy": "ai",
+      "askerName": "Antigravity",
+      "createdAt": "2026-12-12T07:57:18.631Z",
+      "items": [
+        {
+          "id": "r2_picab_pair_rules",
+          "type": "multi",
+          "prompt": "【双/四图配对规则】PicAB 的以下规则，哪些直接沿用到 Bseprite？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "沿用 PicAB 一级目录配对：同名优先，不一致则自然顺序配对",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "沿用 PicAB 子目录配对：一级以下要求严格同名",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "沿用 PicAB 图片配对：同名优先 → 开头帧序号配对，未配对标红",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "沿用 PicAB 锚点规则：文件名 `序号,锚点X,锚点Y.png` 对齐画布，无锚点按 (0,0)",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_batch_single_flow",
+          "type": "multi",
+          "prompt": "【人工批处理 · 单图模式】打开文件夹按需加载逐张编辑时，需要哪些操作闭环？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "显示队列进度条/列表（上一张 / 下一张 / 跳过 / 保存并下一张）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "切换时若有未保存改动，弹出提示（保存 / 放弃 / 取消）",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "支持「快速导出到指定输出目录」（不覆盖原图），也支持直接覆盖原图",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "提供快捷键快速「保存并下一张」（如 Ctrl+Enter）",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_dual_sync_draw",
+          "type": "single",
+          "prompt": "【双图模式】关于「同时在两张图相同位置落笔（同步编辑）」，首版是否要做？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "首版只做「同步缩放/平移 + 同步十字参考光标」，不做两图同时落笔",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "首版也做「同步编辑开关」：开启后在 A 图下笔，B 图同坐标自动执行同样操作"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_quad_picab_features",
+          "type": "multi",
+          "prompt": "【四图模式】参考 PicAB 的田字格（参考A / 参考B / 预览A / 预览B），首版纳入哪些能力？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "引入 PicAB 9 种遮罩算法（RgbDiff / AlphaDiff / Luma / Chroma / CustomTexture）产出左下预览图 A",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "引入 PicAB RGBA 通道输入遮罩（勾哪些通道进入算法）",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "引入 PicAB 5 种合成导出目标（ARgbMaskAlpha / BRgbMaskAlpha / LerpAB / LerpBA / MaskDirect）产出右下预览图 B",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "支持「预览图 B」作为可编辑画布，按 A/B 图层叠加人工精修",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_quad_export_options",
+          "type": "multi",
+          "prompt": "【四图模式】输出与保存需要支持哪些选项？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "导出预览图 A（如中间遮罩 p1）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "导出预览图 B（最终合成结果）",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "导出精修后的参考图 A / B 图层",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "一键全部导出，且文件名默认沿用 A 侧优先规则（保留锚点）",
+              "recommended": true
+            },
+            {
+              "id": "opt5",
+              "label": "支持批量导出整个匹配目录（不仅当前一组）",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        }
+      ],
+      "answer": {
+        "answers": [
+          {
+            "itemId": "r2_picab_pair_rules",
+            "value": [],
+            "comment": "在开启双图、四图配队规则的时候，可以考虑弹出路径选择框，让用户自行填入路径，并选择匹配规则。\n匹配规则通常为：\n1，一级目录允许名称不一致，但需要支持选择一级目录名称“严格匹配”或“按顺序匹配”\n2，一级以下要求严格同名\n3，锚点规则属于额外规则项，默认勾选。\n4，需要有文件匹配树展示，未匹配的话要有文件树标红"
+          },
+          {
+            "itemId": "r2_batch_single_flow",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt3",
+              "opt4"
+            ]
+          },
+          {
+            "itemId": "r2_dual_sync_draw",
+            "value": "opt2"
+          },
+          {
+            "itemId": "r2_quad_picab_features",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt3",
+              "opt4"
+            ],
+            "comment": "同时，四图模式也需要支持软件一键处理，类似PicAB的统一处理。如果有存在人工精修的情况，优先按人工精修的处理结构导出。导出的时候要求用户选择导出目录。"
+          },
+          {
+            "itemId": "r2_quad_export_options",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt3",
+              "opt4",
+              "opt5"
+            ],
+            "comment": "四图模式的导出方案，对于非图片文件是需要沿用PicAB的拷贝保存方案。"
+          }
+        ],
+        "answeredAt": "2026-12-12T08:15:26.008Z",
+        "answeredBy": "human",
+        "actorName": "银杏"
+      }
+    }
+  ]
+}

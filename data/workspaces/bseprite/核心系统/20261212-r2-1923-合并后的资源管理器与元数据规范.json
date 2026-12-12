@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "20261212-r2-1923-合并后的资源管理器与元数据规范",
+  "workspaceId": "bseprite",
+  "groupId": "核心系统",
+  "title": "R2-19/23 合并后的资源管理器与元数据规范",
+  "summary": "敲定 19/23 合并方案、JSON 元数据存储、离线 JPG 缩略图缓存与筛选排序细则。",
+  "tags": [
+    "round-2",
+    "explorer",
+    "metadata"
+  ],
+  "status": "answered",
+  "createdAt": "2026-12-12T07:57:18.645Z",
+  "updatedAt": "2026-12-12T08:23:04.592Z",
+  "rounds": [
+    {
+      "roundId": "r1",
+      "index": 1,
+      "title": "第 2 轮：资源管理器与元数据规范",
+      "context": "你上轮明确将「19-项目归档系统」与「23-资源管理器」合并为一套带 JSON 元数据记录、排序、过滤与离线缩略图的资源浏览器。本批把数据结构、缓存策略与过滤规则彻底敲定。",
+      "askedBy": "ai",
+      "askerName": "Antigravity",
+      "createdAt": "2026-12-12T07:57:18.645Z",
+      "items": [
+        {
+          "id": "r2_merge_19_23",
+          "type": "single",
+          "prompt": "19-项目归档系统 与 23-资源管理器 的文档组织方式？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "合并为同一模块（以 23-资源管理器 为主文档，19 标记已并入）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "保留两份独立文档，19 管元数据/索引规范，23 管 UI 浏览交互"
+            }
+          ],
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_meta_storage",
+          "type": "single",
+          "prompt": "JSON 元数据存在哪里？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "应用数据目录单一中央索引 JSON（集中记录所有编辑过的图片历史、tag、编辑人、时间、源路径）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "每目录旁路文件（.bse-meta.json，方便随文件夹拷贝到 NAS 共享给团队）"
+            },
+            {
+              "id": "opt3",
+              "label": "双层结合：全局历史索引 + 可选导出/读取目录级 tag 清单"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_editor_name",
+          "type": "single",
+          "prompt": "元数据字段里的「编辑人名称」从哪里来？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "默认取 Windows 当前用户名，且允许在设置面板手动改写显示名",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "首次启动弹窗让用户填写编辑人名称"
+            },
+            {
+              "id": "opt3",
+              "label": "仅取 Windows 系统用户名，不开放修改"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_thumb_cache",
+          "type": "multi",
+          "prompt": "离线缩略图缓存方案确认：",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "统一生成一种固定最大边长 JPG（如 256px，质量 80），大/小图标共用这一份缩略图",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "按「源路径 + 文件大小 + 最后修改时间」做哈希键，原图更新自动重算缩略图",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "后台多线程队列生成 + 每帧限流投递 UI，不卡界面",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "支持在设置面板一键清空缩略图缓存 / 设定缓存上限（MB）",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_thumb_alpha_bg",
+          "type": "single",
+          "prompt": "透明 PNG 保存为 JPG 离线缩略图时，透明底用什么填充？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "合成在深灰棋盘格或暗绿背景上保存为 JPG（直观看出透明区域）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "合成在纯黑背景上保存为 JPG"
+            },
+            {
+              "id": "opt3",
+              "label": "合成在纯白背景上保存为 JPG"
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_filter_logic",
+          "type": "multi",
+          "prompt": "过滤条件组合与展示规则确认：",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "不同过滤维度之间为 AND（同时满足日期、路径、tag、后缀、用户）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "多个 tag 之间支持切换 任一命中(OR) / 全部命中(AND)",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "路径筛选支持输入前缀/关键词模糊匹配 + 盘符/网络路径(NAS)自然序排序",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "文件名称永远完整显示（含后缀名，禁止隐藏扩展名）",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        },
+        {
+          "id": "r2_list_view_cols",
+          "type": "multi",
+          "prompt": "「列表」视图下显示哪些列？",
+          "required": true,
+          "options": [
+            {
+              "id": "opt1",
+              "label": "默认文件 icon（不加载缩略图）",
+              "recommended": true
+            },
+            {
+              "id": "opt2",
+              "label": "完整文件名（含后缀）",
+              "recommended": true
+            },
+            {
+              "id": "opt3",
+              "label": "文件路径",
+              "recommended": true
+            },
+            {
+              "id": "opt4",
+              "label": "本机编辑时间",
+              "recommended": true
+            },
+            {
+              "id": "opt5",
+              "label": "文件更新时间",
+              "recommended": true
+            },
+            {
+              "id": "opt6",
+              "label": "文件大小",
+              "recommended": true
+            },
+            {
+              "id": "opt7",
+              "label": "Tag 标签 / 编辑人",
+              "recommended": true
+            }
+          ],
+          "allowOther": true,
+          "allowComment": true,
+          "multiline": false
+        }
+      ],
+      "answer": {
+        "answers": [
+          {
+            "itemId": "r2_merge_19_23",
+            "value": "opt1"
+          },
+          {
+            "itemId": "r2_meta_storage",
+            "value": "opt1"
+          },
+          {
+            "itemId": "r2_editor_name",
+            "value": "opt2",
+            "comment": "软件需要有自己的持久化记录文件，在设置里需要支持“导出导入”"
+          },
+          {
+            "itemId": "r2_thumb_cache",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt3",
+              "opt4"
+            ]
+          },
+          {
+            "itemId": "r2_thumb_alpha_bg",
+            "value": "opt1",
+            "comment": "建议采用棋盘checker作为透明区域"
+          },
+          {
+            "itemId": "r2_filter_logic",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt4",
+              "opt3"
+            ]
+          },
+          {
+            "itemId": "r2_list_view_cols",
+            "value": [
+              "opt1",
+              "opt2",
+              "opt3",
+              "opt4",
+              "opt5",
+              "opt6",
+              "opt7"
+            ]
+          }
+        ],
+        "answeredAt": "2026-12-12T08:23:04.592Z",
+        "answeredBy": "human",
+        "actorName": "银杏"
+      }
+    }
+  ]
+}

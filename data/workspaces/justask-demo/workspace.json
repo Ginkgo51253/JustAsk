@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "justask-demo",
+  "title": "JustAsk 示例项目",
+  "description": "用于体验 JustAsk 各类题型、多轮追问与 JSON 归档的示例工作域",
+  "color": "#fabd2f",
+  "order": 0,
+  "createdAt": "2026-12-12T05:27:36.993Z",
+  "updatedAt": "2026-12-12T05:27:36.993Z"
+}
