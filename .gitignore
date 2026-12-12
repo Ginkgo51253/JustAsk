@@ -1,0 +1,35 @@
+# ---- Dependencies ----
+node_modules/
+.pnpm-store/
+
+# ---- Build output ----
+dist/
+*.tsbuildinfo
+
+# ---- Logs ----
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Env / secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Runtime temp files (store.ts 原子写入产生) ----
+*.tmp
+
+# ---- Local runtime state (被应用改写，不入库) ----
+config/settings.json
+config/theme.json
+
+# ---- AI 宿主工具会话 / 记忆数据 ----
+.negative/
+
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/

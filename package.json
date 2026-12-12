@@ -1,0 +1,44 @@
+{
+  "name": "justask",
+  "version": "1.0.0",
+  "description": "JustAsk — Persistent human-in-the-loop Q&A workbench with Web UI, MCP server, and CLI",
+  "type": "module",
+  "bin": {
+    "justask": "./dist/server/cli/index.js",
+    "justask-mcp": "./dist/server/mcp/index.js"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,yellow \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:web": "vite",
+    "build": "npm run build:web && npm run build:server",
+    "build:web": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist/server/server/index.js",
+    "mcp": "node dist/server/mcp/index.js",
+    "mcp:dev": "tsx src/mcp/index.ts",
+    "cli": "node dist/server/cli/index.js",
+    "cli:dev": "tsx src/cli/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

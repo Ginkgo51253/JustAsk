@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "justask": {
+      "command": "node",
+      "args": ["G:\\_AI\\JustAsk\\dist\\server\\mcp\\index.js"]
+    }
+  }
+}
