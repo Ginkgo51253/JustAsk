@@ -1,0 +1,4 @@
+interface:
+  display_name: "JustAsk 人工决策"
+  short_description: "回查项目人工决策，批量整理待确认问题，按原轮次追问并核验答复"
+  default_prompt: "使用 $justask 查阅当前项目的人工答复，列出已确认决定、来源轮次和待答事项。"
